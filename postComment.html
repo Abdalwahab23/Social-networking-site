@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap/dist/css/bootstrap.css"
+    />
+    <link
+      rel="stylesheet"
+      href="node_modules/bootstrap-icons/bootstrap-icons.svg"
+    />
+    <script src="mainLogic.js"></script>
+    <script src="node_modules/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="node_modules/axios/dist/axios.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+     <div
+      id="button"
+      data-bs-toggle="modal"
+      data-bs-target="#create-post"
+    >
+      +
+    </div>
+    <!-- login model -->
+    <div
+      class="modal fade"
+      id="exampleModal"
+      tabindex="-1"
+      aria-labelledby="model"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="model">Login</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >userName:</label
+                >
+                <input type="text" class="form-control" id="usernameinput" />
+              </div>
+              <div class="mb-3">
+                <label for="message-text" class="col-form-label"
+                  >password:</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="passwordinput"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary" onclick="loginbtn()">
+              Log in
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //login model -->
+    <!-- register model -->
+    <div
+      class="modal fade"
+      id="register"
+      tabindex="-1"
+      aria-labelledby="model"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="model">Rigster a Nem User</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >userName:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="registerUserNameinput"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >prfile Image:</label
+                >
+                <input
+                  type="file"
+                  class="form-control"
+                  id="registerImageInput"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label">Name:</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="registerNameInput"
+                />
+              </div>
+              <div class="mb-3">
+                <label for="message-text" class="col-form-label"
+                  >password:</label
+                >
+                <input
+                  type="password"
+                  class="form-control"
+                  id="registerpasswordinput"
+                />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="rigsterbtnclick()"
+            >
+              Rigster
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //register model -->
+    <!-- add post model -->
+    <div
+      class="modal fade"
+      id="create-post"
+      tabindex="-1"
+      aria-labelledby="model"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h1 class="modal-title fs-5" id="model">craete a Nem post</h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form>
+              <!-- <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >userName:</label
+                >
+                <input
+                  type="text"
+                  class="form-control"
+                  id="registerUserNameinput"
+                />
+              </div> -->
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >title:</label
+                >
+                <input type="text" class="form-control" id="title" />
+              </div>
+              <div class="mb-3">
+                <textarea
+                  name=""
+                  id="post-body-input"
+                  style="
+                    width: 100%;
+                    height: 100px;
+                    border-radius: 10px;
+                    background-color: gray;
+                    resize: none;
+                  "
+                ></textarea>
+              </div>
+              <div class="mb-3">
+                <label for="recipient-name" class="col-form-label"
+                  >image:</label
+                >
+                <input type="file" class="form-control" id="image" />
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="createNewPostClick()"
+            >
+              post
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- //add post model -->
+      <div class="pt-3 container">
+      <div class="d-flix justfy-content-center">
+        <div class="col-12">
+          <nav class="navbar navbar-expand-lg bg-body-tertiary shadow rounded">
+            <div class="container-fluid">
+              <a class="navbar-brand" href="index.html">abdalwahab</a>
+              <button
+                class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarNav"
+                aria-controls="navbarNav"
+                aria-expanded="false"
+                aria-label="Toggle navigation"
+              >
+                <span class="navbar-toggler-icon"></span>
+              </button>
+              <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="index.html"
+                      >Home</a
+                    >
+                  </li>
+                  <li class="nav-item">
+                    <a
+                      class="nav-link"
+                      onclick="clickProfile()"
+                      >profile</a
+                    >
+                  </li>
+                </ul>
+                <div
+                  class="d-flex w-100 justify-content-end"
+                  style="align-items: center; display: flex"
+                >
+                  <div id="nav-user-data">
+                    <img
+                      id="nav-user-image"
+                      class="rounded-circle"
+                      style="width: 40px; height: 40px"
+                      src="/photos/photo_2025-04-30_13-21-28.jpg"
+                      alt=""
+                    />
+                    <b id="nav-user-name">wahab bonja</b>
+                  </div>
+                  <button
+                    onclick="logout()"
+                    id="logout"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#exampleModal"
+                    class="mx-3 btn btn-outline-danger"
+                  >
+                    Log out
+                  </button>
+                  <button
+                    id="login"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#exampleModal"
+                    class="mx-3 btn btn-outline-success"
+                  >
+                    Login
+                  </button>
+                  <button
+                    id="loginregester"
+                    type="button"
+                    data-bs-toggle="modal"
+                    class="btn btn-outline-success"
+                    data-bs-target="#register"
+                  >
+                    register
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+       <!-- ======succes===== -->
+    <div
+      class="show fade"
+      id="liveAlertPlaceholder"
+      style="position: fixed; z-index: 99999; width: 30%; bottom: 0; right: 0"
+    ></div>
+
+    <!--// ======succes===== -->
+      <div class="pt-3 container">
+      <div class="d-flix justfy-content-center mt-3">
+        <div class="col-9">
+        <h1><span id="user-name-span">yarop's</span> post</h1>
+
+        </div>
+        
+      </div>
+    </div>
+    <!-- post -->
+     <div class="container pt-3" id="post">
+          <div class="card shadow">
+              <div class="card-header">
+                <img
+                  id="imguser"
+                  class="border border1 rounded-circle"
+                  style="width: 40px; height: 40px"
+                  src="photos/photo_2025-11-12_19-16-42.jpg"
+                  alt=""
+                />
+                <b id="userName">abdalwahab</b>
+              </div>
+              <div class="card-body">
+                <img
+                  id="imgpost"
+                  class="w-100"
+                  src="photos/photo_2025-11-12_21-51-14.jpg"
+                  alt=""
+                />
+                <h6
+                  id="time"
+                  class="mt-2"
+                  style="color: rgba(128, 128, 128, 0.753)"
+                >
+                  22 min ago
+                </h6>
+                <h5 id="poststate">MR , balondoor</h5>
+                <p id="bodypost">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Obcaecati optio voluptatibus perspiciatis velit debitis.
+                  Nostrum hic eos, porro harum beatae consequatur nihil eaque?
+                  Excepturi maxime nemo architecto cupiditate veniam delectus!
+                </p>
+                <hr />
+                <div>
+                  <i class="bi bi-pen"> </i>
+                  <span>(3) Comment</span>
+                </div>
+              </div>
+
+           
+              
+             
+                 <!-- comments -->
+                  <div id="comments">
+            <div class="p-3" style="background-color: wheat;">
+              <!-- profile pic + username -->
+              <div>
+                <img src="/photos/png.webp" class="rounded-circle"
+                style="width: 40px; height: 40px;" alt="">
+                <b>userName</b>
+              </div>
+              <!--// profile pic + username -->
+          
+            <!-- comment body -->
+             <div>
+              Lorem ipsum dolor sit amet consectetur adipisicing elit. Quam nisi voluptatum nemo harum incidunt perspiciatis fugiat ipsam, aperiam a, error unde? A nostrum natus nulla ipsa, enim earum error maxime!
+             </div>
+               </div>
+            <!-- //comment body -->
+
+          <!-- //comments -->
+           </div>
+            </div>
+         
+     </div>
+     <!-- //post -->
+  </body>
+  <script>
+    const baseurl = "https://tarmeezacademy.com/api/v1";
+
+    let urlparams = new URLSearchParams(window.location.search)
+    let id = urlparams.get("postId") 
+    setpull()
+    getpost()
+    function getpost() {
+         axios.get(`https://tarmeezacademy.com/api/v1/posts/${id}`)
+         .then((Response) => {
+          let post = Response.data.data
+          const comments = post.comments
+          const author = post.author
+          document.getElementById("user-name-span").innerHTML = author.username
+           let title = "";
+          if (post.title != null) {
+            title = post.title;
+          }
+          let commentContent = ``
+          for(comment of comments){
+            commentContent+=
+            `
+              <div class="comment-box mt-3">
+              <!-- profile pic + username -->
+              <div class="d-flex align-items-center mb-2">
+                <img src="${comment.author.profile_image}" class="user-avatar" alt="${comment.author.username}">
+                <b class="ms-2 user-name-info" style="font-size: 1rem;">${comment.author.username}</b>
+              </div>
+              <!--// profile pic + username -->
+          
+            <!-- comment body -->
+             <div class="text-secondary ps-5">
+              ${comment.body}
+              </div>
+               </div>
+
+            
+            `
+          }
+          const content = `
+            <div class="card shadow">
+              <div class="card-header">
+                <div class="d-flex align-items-center">
+                  <img
+                  id="imguser"
+                  class="user-avatar"
+                  src=${post.profile_image}
+                  alt=""
+                />
+                <b class="ms-2" id="userName">${author.username}</b>
+                </div>
+              </div>
+              <div class="card-body">
+                <img
+                  class="post-image"
+                  src=${post.image}
+                  alt=""
+                />
+                <h6 class="timestamp">
+                 ${post.created_at}
+                </h6>
+                <h5 id="poststate">${title}</h5>
+                <p id="bodypost">
+               ${post.body}
+                </p>
+                <hr />
+                <div class="text-muted-custom d-flex align-items-center">
+                  <i class="bi bi-pen me-2"> </i>
+                  <span>(${post.comments_count}) Comment</span>
+                </div>
+                  <div id="comments">
+            ${commentContent}
+              </div>
+                <div class="input-group mb-3 mt-3" >
+                  <input  class="form-control" type="text" id="comment-input" placeholder="add your comment here...">
+                  <button id="add-comment-btn" class="btn btn-outline-primary" onclick="createNewComment()" type="button">Send</button>
+                </div>
+              </div>
+            </div>
+          
+
+          `
+        
+          document.getElementById("post").innerHTML = content
+    })
+   
+    }
+     function createNewComment(){
+      let token = localStorage.getItem("token")
+      let url = `${baseurl}/posts/${id}/comments`
+      let commentbody = document.getElementById("comment-input").value
+      let params= {
+        "body":  commentbody
+      }
+      axios.post(url,params,{
+        headers:{
+          "authorization": `Bearer ${token}`
+        }
+      }).then((Response)=>{
+        showsucces("you comment is successfly")
+        getpost()
+      }).catch((error) =>{
+        errormessege = error.response.data.message
+        showsucces(errormessege,"danger")
+      })
+    }
+  </script>
+</html>
